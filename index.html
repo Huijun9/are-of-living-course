@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Art of Living and Lifelong Learning</title>
+<style>
+:root{--green:#526b59;--cream:#f7f5ef;--ink:#303a34;--gold:#b69b69}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif;line-height:1.7}
+header{background:#354b3e;color:#fff;padding:55px 22px;text-align:center}
+header h1{font-size:clamp(27px,5vw,43px);font-weight:normal;margin:0 0 12px}
+header p{margin:8px auto;max-width:700px}
+.motto{color:#e6d6b4;font-style:italic}
+nav{background:#fff;padding:13px;text-align:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 7px #0001}
+nav a{color:var(--green);margin:0 12px;text-decoration:none;font-size:14px}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+h2{font-weight:normal;color:var(--green);font-size:28px}
+.intro{max-width:780px;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px}
+.subject{background:white;padding:23px;border-radius:9px;border:1px solid #e8e3d8}
+.subject h3{color:var(--green);font-weight:normal;font-size:20px;margin:0 0 7px}
+.subject p{font-size:14px;color:#626b63}
+.subject button,.action{background:var(--green);color:white;border:0;padding:10px 17px;border-radius:5px;cursor:pointer;font-family:inherit}
+.subject button:hover,.action:hover{background:#354b3e}
+#lessons{margin-top:45px}
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lesson-link{background:white;border:1px solid #e8e3d8;border-radius:7px;padding:15px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.lesson-link:hover{border-color:var(--green)}
+.lesson-link small{display:block;color:#778174;margin-top:5px}
+#lesson-view{display:none;background:white;padding:25px;border-radius:9px;margin:25px 0;border:1px solid #e8e3d8}
+#lesson-view h2{margin-top:0}
+#lesson-view h3{color:var(--green);font-size:18px;font-weight:normal;margin-bottom:3px}
+.lesson-section{margin:19px 0}
+.lesson-section p{margin-top:5px}
+.back{background:#eee;color:var(--ink);margin-bottom:15px}
+.completed{color:#47734d;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:45px}
+.tool{background:white;padding:22px;border-radius:9px;border:1px solid #e8e3d8}
+textarea{width:100%;min-height:140px;padding:12px;border:1px solid #d8d5cc;border-radius:5px;font:15px Georgia;line-height:1.5}
+select{padding:9px;width:100%;margin:8px 0;border:1px solid #d8d5cc;background:white}
+footer{text-align:center;background:#354b3e;color:#eee;padding:30px;margin-top:60px}
+.muted{color:#778174;font-size:14px}
+.progress{height:9px;background:#e8e5dc;border-radius:8px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:#789078;width:0}
+</style>
+</head>
+<body>
+
+<header>
+<h1>The Art of Living and Lifelong Learning</h1>
+<p class="motto">A Journey Towards Wisdom</p>
+<p>Never stop asking. Never stop learning. Never stop growing.</p>
+<p>Curiosity opens the door. Knowledge broadens the mind. Wisdom enriches life.</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#subjects">Learning Areas</a>
+<a href="#lessons">Lessons</a>
+<a href="#journal">Reflection Journal</a>
+<a href="#progress">My Progress</a>
+</nav>
+
+<main id="home">
+<section class="intro">
+<h2>Welcome to your learning journey</h2>
+<p>Learning is not a race to the finish line. It is a lifelong adventure in which every new idea can change the way we see the world.</p>
+<p>Explore philosophy, history, science, psychology, culture, nature and artificial intelligence. Follow your curiosity, make connections and bring what you learn into everyday life.</p>
+<p>There is no fixed timetable. Choose a subject, take your time and return whenever you wish.</p>
+</section>
+
+<section id="subjects">
+<h2>Eight areas of discovery</h2>
+<div class="grid" id="subject-grid"></div>
+</section>
+
+<section id="lessons">
+<h2>Explore the lessons</h2>
+<p class="muted">Choose any lesson to begin. You can learn in any order.</p>
+<div id="lesson-list" class="lesson-list"></div>
+<div id="lesson-view"></div>
+</section>
+
+<section class="tools" id="journal">
+<div class="tool">
+<h2>Reflection Journal</h2>
+<p>Learning becomes wisdom when we pause to reflect. Write down an idea, a question or something you would like to try in everyday life.</p>
+<textarea id="journal-text" placeholder="What have I discovered today? What made me think?"></textarea>
+<p id="save-status" class="muted">Your journal is saved on this device as you type.</p>
+</div>
+<div class="tool" id="progress">
+<h2>My Learning Progress</h2>
+<p><strong id="progress-count">0 of 16 lessons completed</strong></p>
+<div class="progress"><span id="progress-bar"></span></div>
+<p class="muted">Your progress is saved in this browser on this device.</p>
+<button class="action" onclick="showCompleted()">View completed lessons</button>
+<div id="completed-list"></div>
+</div>
+</section>
+
+<section class="tool" style="margin-top:22px" id="quiz">
+<h2>Pause and Think</h2>
+<p>What is the most important purpose of lifelong learning?</p>
+<select id="quiz-answer">
+<option value="">Choose your answer</option>
+<option value="a">To collect as many facts as possible</option>
+<option value="b">To understand the world and live more thoughtfully</option>
+<option value="c">To finish a course as quickly as possible</option>
+</select>
+<button class="action" onclick="checkQuiz()">Check my answer</button>
+<p id="quiz-result"></p>
+</section>
+</main>
+
+<footer>
+<p>THE ART OF LIVING</p>
+<p>Curiosity opens the door. Wisdom enriches life.</p>
+</footer>
+
+<script>
+const subjects = [
+["Philosophy","Learning to Think","Explore life's big questions, reason carefully and examine what makes a good life."],
+["History","Understanding Civilisation","Discover how societies change, how ideas spread and what the past can teach us."],
+["Science","Exploring the Natural World","Understand the principles, discoveries and evidence that shape our world."],
+["Psychology","Understanding Ourselves","Explore the mind, emotions, relationships and the science of human behaviour."],
+["Culture & the Arts","Enriching the Human Experience","Discover how art, literature, music and traditions express human experience."],
+["Nature","Discovering Our Place in the World","Explore ecosystems, biodiversity and our relationship with the living planet."],
+["Artificial Intelligence","Understanding a Changing World","Understand AI, its possibilities, limitations and effects on society."],
+["Personal Reflections","Turning Knowledge into Wisdom","Connect ideas with experience and develop your own thoughtful approach to life."]
+];
+
+const lessons = [
+{area:0,title:"Socrates: The Examined Life",idea:"A thoughtful life begins with questions. Socrates believed that we should examine our beliefs rather than simply accept them.",background:"Socrates lived in Athens in the fifth century BCE. He did not leave written works. We know him mainly through the writings of his student Plato. He questioned citizens about justice, courage, knowledge and virtue, encouraging them to discover weaknesses in their assumptions.",concepts:"Critical thinking means examining reasons and evidence. Intellectual humility means recognising what we do not know. The Socratic method uses careful questions to clarify ideas and reveal contradictions.",application:"Before forwarding a message, ask whether its source is reliable. Before accepting a health claim, look for evidence. In a disagreement, try asking what the other person means before responding.",reflection:"Think of a belief you once held strongly but later changed. What helped you reconsider it?",questions:"When should we question authority? Can questioning make relationships stronger? How do we distinguish healthy doubt from endless scepticism?",thought:"The beginning of wisdom is the willingness to ask."},
+{area:0,title:"Aristotle: The Art of Living Well",idea:"A good life is not simply a pleasant life. It is a life in which we develop our abilities and character.",background:"Aristotle lived in ancient Greece in the fourth century BCE. A student of Plato, he studied biology, politics, ethics and many other subjects. In his ethical philosophy he explored what human flourishing means.",concepts:"Aristotle called human flourishing eudaimonia. It involves living well over a whole life, developing virtues and using reason. Virtue is built through habit, just as skill is built through practice.",application:"Patience, generosity and courage become stronger when practised in ordinary situations. A meaningful day may involve helping someone, learning something or caring for a garden.",reflection:"Which personal quality would you most like to strengthen through daily practice?",questions:"Is happiness a feeling or a way of living? Can character change with age? What does a flourishing life look like?",thought:"We become what we repeatedly practise."},
+{area:0,title:"Stoicism: Freedom Within",idea:"We cannot control everything that happens, but we can work on how we respond.",background:"Stoicism began in Athens around the third century BCE. Later Roman thinkers such as Seneca, Epictetus and Marcus Aurelius developed its practical approach to everyday difficulties.",concepts:"Stoics distinguish between what is within our control and what is not. Our judgements, choices and actions are ours to work on. Other people's opinions, the weather and many events are beyond our command.",application:"When plans change, pause before reacting. Focus on the next useful action rather than worrying about every possible outcome. This is not passivity: it is directed effort.",reflection:"What is one situation in your life where you could spend less energy worrying about what you cannot control?",questions:"Does acceptance mean giving up? How can we remain calm while still trying to improve things?",thought:"Put your energy where your influence can make a difference."},
+{area:0,title:"Epicurus: The Art of Contentment",idea:"A satisfying life often comes from simple pleasures, friendship and freedom from unnecessary anxiety.",background:"Epicurus founded a philosophical community in Athens in the late fourth century BCE. His school was sometimes misunderstood as teaching indulgence, but he valued moderation, friendship and a peaceful mind.",concepts:"Epicurus distinguished natural and necessary desires from desires that are unnecessary or difficult to satisfy. Simple food, shelter, friendship and freedom from fear were important to his idea of happiness.",application:"Enjoy a meal, a walk, a conversation or a quiet afternoon without feeling that every experience must be improved by buying something more.",reflection:"Which simple pleasures bring you lasting satisfaction?",questions:"Does having more always make us happier? How can we distinguish comfort from excess?",thought:"Contentment is not having everything; it is appreciating enough."},
+
+{area:1,title:"Ancient Civilisations: The Foundations",idea:"Civilisations develop through shared knowledge, organisation, creativity and adaptation.",background:"Early urban societies emerged in places including Mesopotamia, ancient Egypt, the Indus Valley and China. Agriculture, trade, writing and systems of government helped larger communities develop.",concepts:"Civilisation involves more than monuments or rulers. It includes institutions, technologies, cultural traditions, laws, shared beliefs and ways of organising resources.",application:"Look at the infrastructure around us: roads, water systems, schools and public institutions. Each reflects generations of accumulated knowledge and cooperation.",reflection:"Which achievement of an ancient civilisation still influences your daily life?",questions:"Why do some societies flourish while others decline? How important are geography and resources?",thought:"Civilisation is a shared inheritance, built one generation at a time."},
+{area:1,title:"The Renaissance: Rediscovering Human Potential",idea:"New ideas often emerge when people reconnect knowledge, question tradition and experiment creatively.",background:"The Renaissance developed in Europe from the fourteenth century onwards. Classical learning, artistic innovation, scientific observation and expanding trade contributed to profound cultural change.",concepts:"Humanism placed renewed emphasis on human learning, creativity and the study of classical texts. Artists and thinkers increasingly combined observation, mathematics and imagination.",application:"Interdisciplinary learning remains valuable. Art can inform science; history can illuminate politics; philosophy can help us examine technology.",reflection:"Which different subjects could you connect to understand a problem more deeply?",questions:"Does progress depend on preserving tradition or challenging it? Can both be necessary?",thought:"New horizons often appear when old knowledge meets fresh curiosity."},
+{area:1,title:"The Enlightenment: Reason and Progress",idea:"Societies can improve when people examine authority, value evidence and debate ideas openly.",background:"The European Enlightenment of the seventeenth and eighteenth centuries included thinkers such as John Locke, Voltaire, David Hume and Immanuel Kant. Their ideas influenced science, politics and education.",concepts:"Reason, individual rights, freedom of inquiry and scientific investigation were important themes. Enlightenment thinkers did not all agree, and the movement had limitations and contradictions.",application:"In public discussion, distinguish evidence from opinion. Listen to opposing arguments and ask whether institutions are fair and accountable.",reflection:"Which Enlightenment principle remains especially important today?",questions:"Can reason alone guide human life? How should freedom be balanced with responsibility?",thought:"Progress needs both open minds and thoughtful criticism."},
+{area:1,title:"The Industrial Revolution: A Changing World",idea:"Technology transforms society, but its benefits and costs must be understood together.",background:"Beginning in Britain in the eighteenth century, industrialisation changed manufacturing, transport, energy use and urban life. It increased production but also brought difficult working conditions, pollution and social disruption.",concepts:"Technological change can raise productivity and create opportunities. Its effects depend on institutions, education, labour conditions and how benefits are shared.",application:"Artificial intelligence may bring changes as significant as earlier industrial technologies. Learning new skills and supporting fair adaptation will matter.",reflection:"Which past technological change has most improved your everyday life?",questions:"Who benefits from innovation? Who bears its costs? How can societies prepare for disruption?",thought:"Innovation creates possibilities; wisdom determines how we use them."},
+
+{area:2,title:"The Scientific Method: Learning from Evidence",idea:"Science advances by asking questions, testing explanations and being willing to revise conclusions.",background:"Scientific practices developed across many cultures and centuries. Modern science increasingly emphasised systematic observation, experimentation, measurement and public scrutiny.",concepts:"A hypothesis is a testable explanation. Experiments and observations provide evidence. Results should be open to criticism and repetition. Scientific knowledge is reliable but can change when better evidence appears.",application:"When reading a health headline, look beyond the headline. Ask whether the claim is supported by a well-designed study and whether other research agrees.",reflection:"Have you ever changed your mind after encountering convincing evidence?",questions:"Why is uncertainty part of science? How can we tell a strong study from a weak one?",thought:"Confidence in knowledge grows when we are willing to test it."},
+{area:2,title:"Evolution: The Story of Life",idea:"Life on Earth changes over generations through processes including natural selection.",background:"Charles Darwin and Alfred Russel Wallace helped establish the theory of evolution by natural selection in the nineteenth century. Evidence has since accumulated from genetics, fossils, anatomy and direct observation.",concepts:"Individuals within a population vary. Some inherited variations help organisms reproduce in particular environments. Over generations, these variations can become more common.",application:"Antibiotic resistance illustrates evolution in action. Understanding adaptation also helps us appreciate biodiversity and the importance of protecting habitats.",reflection:"How does understanding evolution change the way you see humans in relation to other living things?",questions:"Why is biodiversity important? How do changing environments influence evolution?",thought:"Life is not separate from nature; it is part of an extraordinary continuing story."},
+{area:2,title:"The Human Brain: An Amazing Organ",idea:"The brain is adaptable, complex and capable of learning throughout life.",background:"Neuroscience combines biology, psychology, chemistry and imaging technologies to study the nervous system. Research continues to reveal how brain networks support memory, emotion and thought.",concepts:"Neurons communicate through electrical and chemical signals. Neuroplasticity describes the brain's ability to change its connections with experience and learning. Sleep and attention support many cognitive processes.",application:"Learning a language, practising music, reading and acquiring new skills provide opportunities for continued mental engagement. Rest and regular activity also support wellbeing.",reflection:"What new skill would you enjoy exploring, simply for the pleasure of learning?",questions:"What helps us remember? Why is sleep important? What can we still learn about the brain?",thought:"The mind remains open to discovery throughout life."},
+{area:2,title:"Climate and the Living Planet",idea:"Earth's climate is a complex system, and human activity is now changing it rapidly.",background:"Earth's climate has changed naturally over geological time. Scientific measurements show that recent global warming is primarily driven by human greenhouse gas emissions, especially from fossil fuels.",concepts:"Greenhouse gases trap heat in the atmosphere. Climate systems involve oceans, ice, forests, atmosphere and living organisms. Adaptation and reducing emissions are both important responses.",application:"Energy choices, food systems, transport, land management and conservation all influence environmental outcomes. Individual action matters, alongside public policy and international cooperation.",reflection:"What changes in your local environment have you noticed over the years?",questions:"How can societies balance development and environmental protection? Why is international cooperation important?",thought:"We inherit the Earth, but we also hold responsibility for its future."},
+
+{area:3,title:"Understanding Emotions",idea:"Emotions provide information about our experiences, needs and relationships.",background:"Philosophers and physicians have explored emotions for centuries. Modern psychology and neuroscience study how feelings arise through interactions between the brain, body, memory and environment.",concepts:"Emotions are not simply obstacles to reason. They can help us recognise danger, connection, loss and opportunity. Emotional regulation involves noticing feelings and choosing how to respond.",application:"When upset, pause and name the feeling. Ask what may have triggered it and what response would be constructive. A little distance can prevent an impulsive reaction.",reflection:"Which emotion do you find hardest to manage, and what helps you respond well?",questions:"Can emotions guide good decisions? When might they mislead us?",thought:"Understanding a feeling gives us more freedom in choosing what to do."},
+{area:3,title:"Memory and Lifelong Learning",idea:"Memory is not a perfect recording of the past; it is an active process that can be strengthened.",background:"Researchers have studied memory for more than a century. Modern psychology distinguishes processes such as encoding, storage and retrieval, while neuroscience examines the brain networks involved.",concepts:"Attention helps information enter memory. Retrieval practice and spaced repetition support learning. Connecting new knowledge to existing ideas makes it easier to understand and recall.",application:"After reading something interesting, close the book and explain the main idea in your own words. Return to it a few days later and see what you remember.",reflection:"What learning method has worked best for you?",questions:"Why do we forget? How might memory change with age? What makes learning meaningful?",thought:"Learning grows stronger when knowledge is revisited and connected."},
+{area:3,title:"Relationships and Empathy",idea:"Understanding another person's perspective is an important foundation of human connection.",background:"Psychologists, philosophers and social scientists have long examined cooperation, attachment and social behaviour. Research shows that relationships influence wellbeing throughout life.",concepts:"Empathy involves recognising or understanding another person's feelings. Active listening means giving attention without immediately judging or preparing a reply. Boundaries are also important for healthy relationships.",application:"In conversation, ask an open question and listen carefully. Try to understand before offering advice. Respect that another person may see the world differently.",reflection:"Who has helped you feel genuinely understood, and what did they do?",questions:"Can empathy be learned? How do we combine kindness with honesty?",thought:"Listening is one of the simplest ways to show respect."},
+{area:3,title:"Resilience and Adaptation",idea:"Resilience is not avoiding difficulty; it is learning how to respond and recover.",background:"Psychological research into resilience has examined how people adapt to adversity, change and uncertainty. It highlights the roles of relationships, habits, meaning and practical support.",concepts:"Resilience is not a fixed personality trait. It can develop through coping skills, flexible thinking, social connection and realistic problem-solving.",application:"When facing a setback, identify what is within your influence. Break a large problem into manageable steps and seek help when needed.",reflection:"Recall a difficult experience that taught you something valuable. What helped you through it?",questions:"Is resilience always individual, or does society share responsibility? Can difficult experiences sometimes lead to growth?",thought:"Strength is not never falling; it is finding a way forward."},
+
+{area:4,title:"Art: Seeing the World Differently",idea:"Art can reveal aspects of human experience that ordinary language cannot easily express.",background:"From prehistoric cave paintings to contemporary installations, people have used visual art to express identity, belief, beauty, conflict and imagination.",concepts:"Art can be representational or abstract, personal or political. Its meaning may change according to the viewer, historical context and culture.",application:"When looking at a painting, pause before reading its description. Notice colour, light, composition and the feelings it evokes. Then explore the artist's context.",reflection:"Which work of art has stayed in your memory, and why?",questions:"Must art be beautiful? Can art change how society thinks?",thought:"Looking carefully is itself a form of discovery."},
+{area:4,title:"Literature: Exploring Human Experience",idea:"Stories allow us to explore lives, choices and emotions beyond our own experience.",background:"Literature has developed across oral traditions, poetry, drama, novels and modern forms. Works from different cultures preserve both individual voices and shared human concerns.",concepts:"Characters, setting, symbolism and narrative shape meaning. Literature can reflect its society while also questioning its assumptions.",application:"Reading a novel from another time or culture can broaden our perspective. Ask not only what happens, but why characters make their choices.",reflection:"Which book has changed your understanding of another person or society?",questions:"Can fiction reveal truths? Why do stories remain important in a world full of information?",thought:"A good story lets us see the world through another pair of eyes."},
+
+{area:5,title:"Biodiversity: The Web of Life",idea:"Living things are connected through ecosystems, and biodiversity supports the resilience of the natural world.",background:"Ecology developed as a scientific discipline through the study of organisms and their environments. Modern research shows how species interact through food webs, pollination, nutrient cycles and habitat relationships.",concepts:"An ecosystem includes living organisms and their physical environment. Biodiversity exists at genetic, species and ecosystem levels. Losing one species can affect many others.",application:"A garden can provide food and shelter for insects, birds and other wildlife. Native plants, varied habitats and avoiding unnecessary chemicals can support local biodiversity.",reflection:"What changes in wildlife have you noticed in your garden or neighbourhood?",questions:"Why do small organisms matter? How can gardens contribute to conservation?",thought:"Nature is not a collection of separate things, but a web of relationships."},
+{area:5,title:"The Changing Seasons",idea:"Seasonal change reminds us that nature follows rhythms of growth, rest and renewal.",background:"The seasons result mainly from the tilt of Earth's axis as it orbits the Sun. Different regions experience seasonal patterns in temperature, daylight, rainfall and plant growth.",concepts:"Plants respond to changes in light and temperature. Animals adapt through migration, hibernation, breeding cycles and changes in behaviour. Local climate influences these patterns.",application:"Notice the first buds, changing birdsong or autumn colours. Gardening and walking can help us observe environmental changes over time.",reflection:"Which season gives you the greatest sense of renewal, and why?",questions:"How are seasonal rhythms changing with climate change? What can nature teach us about patience?",thought:"There is wisdom in recognising when to grow, when to rest and when to begin again."},
+
+{area:6,title:"Artificial Intelligence: What Is It?",idea:"AI refers to computer systems that perform tasks associated with abilities such as learning, prediction and language.",background:"The foundations of artificial intelligence developed in the mid-twentieth century. Progress accelerated with larger datasets, more powerful computers and advances in machine learning and neural networks.",concepts:"Machine learning identifies patterns from data. Generative AI can create text, images and other outputs. These systems can be useful, but they may also make mistakes or produce convincing misinformation.",application:"Use AI as a learning companion: ask it to explain a difficult concept, compare viewpoints or suggest questions. Check important facts against reliable sources.",reflection:"What task would you most like AI to help you with, while keeping your own judgement involved?",questions:"Can a machine understand meaning? What should humans remain responsible for?",thought:"AI can extend human capabilities, but wisdom still matters."},
+{area:6,title:"AI and the Future of Society",idea:"The effects of AI depend not only on technology but also on human choices, institutions and values.",background:"Previous technological revolutions changed work, education and communication. AI may influence these areas while creating new questions about privacy, employment, fairness and responsibility.",concepts:"Automation can replace some tasks and create others. Bias in data can produce unfair outcomes. Accountability, transparency and human oversight are important considerations.",application:"Develop skills that complement technology: critical thinking, communication, creativity, empathy and the ability to keep learning. Consider who benefits and who may be left behind.",reflection:"What would a fair and human-centred AI future look like?",questions:"How should society share the benefits of automation? Where should human oversight remain essential?",thought:"The future is shaped by the values we build into our choices."},
+
+{area:7,title:"Knowledge, Experience and Wisdom",idea:"Knowledge tells us what we know; wisdom helps us decide how to use it well.",background:"Philosophers from ancient Greece to Chinese traditions have explored wisdom as a combination of understanding, judgement and ethical conduct. It is often developed through reflection on experience.",concepts:"Knowledge involves information and understanding. Experience provides contact with real situations. Wisdom involves perspective, good judgement, humility and concern for consequences.",application:"Before making an important decision, consider evidence, values, likely consequences and the needs of others. Be willing to revise your view when circumstances change.",reflection:"What experience has taught you a lesson that no book could fully provide?",questions:"Can wisdom be taught? Does age automatically bring wisdom? How can we learn from mistakes?",thought:"Wisdom is knowledge made thoughtful through experience."},
+{area:7,title:"Meaning and a Life Well Lived",idea:"A meaningful life is shaped by relationships, contribution, curiosity and the values we choose to live by.",background:"Philosophical traditions have approached meaning in different ways. Aristotle emphasised flourishing, Stoics emphasised virtue, and many modern thinkers explore purpose, belonging and personal responsibility.",concepts:"Meaning is not identical to pleasure or achievement. It may come from caring for others, creating, learning, serving a community or living in accordance with deeply held values.",application:"At the end of a day, consider not only what you achieved but what mattered. A conversation, a small act of kindness or a new discovery can make an ordinary day meaningful.",reflection:"What gives your life meaning at this stage, and is there anything you would like to make more room for?",questions:"Does meaning need a grand purpose? Can ordinary activities create a rich life?",thought:"A meaningful life is not measured only by how long it lasts, but by how thoughtfully it is lived."}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const completed = new Set(JSON.parse(localStorage.getItem('al_completed')||'[]'));
+
+function renderSubjects(){
+ document.getElementById('subject-grid').innerHTML=subjects.map((s,i)=>`
+ <article class="subject">
+ <h3>${i+1}. ${esc(s[0])}</h3><strong>${esc(s[1])}</strong>
+ <p>${esc(s[2])}</p>
+ <button onclick="filterLessons(${i})">Explore this area</button>
+ </article>`).join('');
+}
+function renderLessons(list=lessons){
+ document.getElementById('lesson-list').innerHTML=list.map(l=>{
+ const n=lessons.indexOf(l);
+ return `<button class="lesson-link" onclick="openLesson(${n})">${esc(l.title)}
+ <small>${esc(subjects[l.area][0])} · ${completed.has(n)?'✓ Completed':'Open lesson'}</small></button>`;
+ }).join('');
+}
+function filterLessons(area){
+ renderLessons(lessons.filter(l=>l.area===area));
+ document.getElementById('lessons').scrollIntoView({behavior:'smooth'});
+ document.getElementById('lesson-view').style.display='none';
+}
+function openLesson(n){
+ const l=lessons[n];
+ const sections=[['Central Idea',l.idea],['Historical Background',l.background],['Key Concepts',l.concepts],['Application to Modern Life',l.application],['Personal Reflection',l.reflection],['Questions to Consider',l.questions],['A Thought to Remember',l.thought]];
+ document.getElementById('lesson-view').style.display='block';
+ document.getElementById('lesson-view').innerHTML=`
+ <button class="action back" onclick="closeLesson()">← Back to lessons</button>
+ <p class="muted">${esc(subjects[l.area][0])}</p>
+ <h2>${esc(l.title)}</h2>
+ ${sections.map(s=>`<div class="lesson-section"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('')}
+ <button class="action" onclick="markComplete(${n})">${completed.has(n)?'Lesson completed ✓':'Mark lesson as completed'}</button>
+ <p class="completed" id="lesson-status">${completed.has(n)?'You have completed this lesson. Well done!':''}</p>`;
+ document.getElementById('lesson-view').scrollIntoView({behavior:'smooth'});
+}
+function closeLesson(){
+ document.getElementById('lesson-view').style.display='none';
+ document.getElementById('lessons').scrollIntoView({behavior:'smooth'});
+}
+function markComplete(n){
+ completed.add(n);
+ localStorage.setItem('al_completed',JSON.stringify([...completed]));
+ document.getElementById('lesson-status').textContent='You have completed this lesson. Well done!';
+ updateProgress();
+ renderLessons();
+}
+function updateProgress(){
+ document.getElementById('progress-count').textContent=`${completed.size} of ${lessons.length} lessons completed`;
+ document.getElementById('progress-bar').style.width=(completed.size/lessons.length*100)+'%';
+}
+function showCompleted(){
+ const names=[...completed].sort((a,b)=>a-b).map(n=>lessons[n].title);
+ document.getElementById('completed-list').innerHTML=names.length?'<p>'+names.map(esc).join('<br>')+'</p>':'<p class="muted">No completed lessons yet. Every journey begins with one step.</p>';
+}
+function checkQuiz(){
+ const answer=document.getElementById('quiz-answer').value;
+ document.getElementById('quiz-result').textContent=answer==='b'?'Correct! Lifelong learning helps us understand the world and live more thoughtfully.':'Have another think. The best answer is the one about understanding the world and living thoughtfully.';
+}
+const journal=document.getElementById('journal-text');
+journal.value=localStorage.getItem('al_journal')||'';
+journal.addEventListener('input',()=>{
+ localStorage.setItem('al_journal',journal.value);
+ document.getElementById('save-status').textContent='Saved on this device.';
+});
+renderSubjects();
+renderLessons();
+updateProgress();
+</script>
+</body>
+</html>
